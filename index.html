@@ -1,112 +1,98 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PRD Template Studio</title>
   <style>
-    :root { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
-    body { margin: 0; background: #0b1020; color: #e7ecff; }
-    .wrap { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 380px 1fr; gap: 16px; }
-    .card { background: #121937; border: 1px solid #25305f; border-radius: 14px; padding: 14px; }
-    h1 { margin: 0 0 8px; font-size: 24px; }
-    .muted { color: #aab5e8; font-size: 13px; margin-bottom: 12px; }
-    label { display: block; font-size: 13px; margin: 10px 0 6px; color: #b8c3f7; }
-    input, textarea, select { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #2f3c74; background: #0f1530; color: #eff3ff; padding: 10px; }
-    textarea { min-height: 88px; resize: vertical; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    button { border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 600; cursor: pointer; }
-    .primary { background: #4f7cff; color: #fff; }
-    .ghost { background: #233068; color: #e7ecff; }
-    .actions { display: flex; gap: 10px; margin-top: 12px; }
-    pre { white-space: pre-wrap; margin: 0; line-height: 1.55; font-size: 13px; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .badge { font-size: 12px; color: #9db0ff; border: 1px solid #314082; border-radius: 999px; padding: 4px 10px; }
-    @media (max-width: 900px){ .wrap { grid-template-columns: 1fr; } }
+    :root{--bg:#0b1020;--card:#131a2e;--muted:#9fb0d1;--text:#e8efff;--accent:#6ea8fe}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .card{background:var(--card);border-radius:14px;padding:16px}
+    h1{margin:0 0 8px}.sub{color:var(--muted);margin:0 0 16px}
+    label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #273252;background:#0d1428;color:var(--text)}
+    textarea{min-height:84px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    button{border:0;background:var(--accent);color:#08142d;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    pre{white-space:pre-wrap;background:#0d1428;border:1px solid #273252;padding:12px;border-radius:10px;min-height:520px;max-height:70vh;overflow:auto}
+    @media(max-width:900px){.wrap{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="card">
       <h1>PRD Template Studio</h1>
-      <div class="muted">把“求模板/求自动化”需求快速转成可执行 PRD（无需登录、无需 API）</div>
+      <p class="sub">Generate a clean PRD draft (Markdown) in 60 seconds. No login, no API.</p>
 
-      <label>产品名称</label>
-      <input id="productName" placeholder="例如：内容选题雷达" />
+      <label>Product / Feature Name</label>
+      <input id="name" placeholder="e.g. Auto FAQ Builder" />
 
       <div class="row">
         <div>
-          <label>目标用户</label>
-          <input id="targetUser" placeholder="例如：独立开发者" />
+          <label>Owner</label>
+          <input id="owner" placeholder="e.g. Growth Team" />
         </div>
         <div>
-          <label>优先级</label>
-          <select id="priority"><option>P0</option><option>P1</option><option>P2</option></select>
+          <label>Version</label>
+          <input id="version" value="v0.1" />
         </div>
       </div>
 
-      <label>核心痛点（每行一条）</label>
-      <textarea id="painPoints" placeholder="选题慢\n需求验证成本高"></textarea>
+      <label>Problem Statement</label>
+      <textarea id="problem" placeholder="What pain are we solving?"></textarea>
 
-      <label>解决方案（每行一条）</label>
-      <textarea id="solutions" placeholder="聚合趋势信号\n自动生成候选项目"></textarea>
+      <label>Target Users</label>
+      <textarea id="users" placeholder="Who is this for?"></textarea>
 
-      <label>成功指标（每行一条）</label>
-      <textarea id="metrics" placeholder="7天内活跃用户 > 100\n首屏打开耗时 < 1.5s"></textarea>
+      <label>Goals (one per line)</label>
+      <textarea id="goals" placeholder="Reduce response time by 30%&#10;Increase conversion by 10%"></textarea>
 
-      <label>约束条件（每行一条）</label>
-      <textarea id="constraints" placeholder="90分钟内可做出 MVP\n不依赖付费 API"></textarea>
+      <label>Non-Goals (one per line)</label>
+      <textarea id="nongoals" placeholder="No mobile app in MVP"></textarea>
 
-      <div class="actions">
-        <button class="primary" id="generateBtn">生成 PRD</button>
-        <button class="ghost" id="downloadBtn">下载 Markdown</button>
+      <label>MVP Scope (one item per line)</label>
+      <textarea id="scope" placeholder="Input form&#10;Template selection&#10;Markdown export"></textarea>
+
+      <label>Success Metrics (one per line)</label>
+      <textarea id="metrics" placeholder="Activation rate&#10;Task completion time"></textarea>
+
+      <label>Constraints / Risks</label>
+      <textarea id="risks" placeholder="No paid APIs; static deploy"></textarea>
+
+      <div class="btns">
+        <button onclick="generate()">Generate PRD</button>
+        <button onclick="downloadMd()">Download .md</button>
+        <button onclick="copyMd()">Copy</button>
       </div>
     </section>
 
     <section class="card">
-      <div class="top"><strong>输出预览</strong><span class="badge">Markdown</span></div>
-      <pre id="output"></pre>
+      <label>Generated Markdown</label>
+      <pre id="out"></pre>
     </section>
   </div>
 
 <script>
-function list(s){
-  return s.split('\n').map(x => x.trim()).filter(Boolean);
-}
-function bullets(arr){
-  return arr.length ? arr.map(x => `- ${x}`).join('\n') : '- 待补充';
-}
-function generate(){
-  const name = document.getElementById('productName').value.trim() || '未命名项目';
-  const user = document.getElementById('targetUser').value.trim() || '待定义用户';
-  const p = document.getElementById('priority').value;
-  const pains = list(document.getElementById('painPoints').value);
-  const sols = list(document.getElementById('solutions').value);
-  const metrics = list(document.getElementById('metrics').value);
-  const cons = list(document.getElementById('constraints').value);
-
-  const userStories = sols.map((s, i) => `- 作为${user}，我希望可以${s}，从而解决${pains[i] || '相关痛点'}`);
-  const acceptance = sols.map((s, i) => `- [ ] 当用户使用“${s}”功能时，系统应在可预期时间内完成并给出可验证结果`);
-
-  const md = `# ${name} PRD\n\n## 1. 背景与目标\n- 目标用户：${user}\n- 优先级：${p}\n\n## 2. 问题定义\n${bullets(pains)}\n\n## 3. 方案范围（MVP）\n${bullets(sols)}\n\n## 4. 用户故事\n${bullets(userStories)}\n\n## 5. 验收标准\n${bullets(acceptance)}\n\n## 6. 成功指标\n${bullets(metrics)}\n\n## 7. 约束与非目标\n${bullets(cons)}\n\n## 8. 里程碑建议\n- D1：需求冻结 + 页面草图\n- D2：核心流程开发 + 自测\n- D3：上线 + 收集反馈\n`;
-
-  document.getElementById('output').textContent = md;
-  return md;
-}
-
-document.getElementById('generateBtn').addEventListener('click', generate);
-document.getElementById('downloadBtn').addEventListener('click', () => {
-  const md = generate();
-  const blob = new Blob([md], {type: 'text/markdown;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'prd-template.md';
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-generate();
+  const $=id=>document.getElementById(id)
+  const list = (txt)=> (txt||"").split('\n').map(s=>s.trim()).filter(Boolean).map(s=>`- ${s}`).join('\n') || '- TBD'
+  function md(){
+    const n=$("name").value||"Untitled Feature"
+    const owner=$("owner").value||"TBD"
+    const version=$("version").value||"v0.1"
+    const date=new Date().toISOString().slice(0,10)
+    return `# PRD: ${n}\n\n- **Owner:** ${owner}\n- **Version:** ${version}\n- **Date:** ${date}\n\n## 1) Problem Statement\n${$("problem").value||"TBD"}\n\n## 2) Target Users\n${list($("users").value)}\n\n## 3) Goals\n${list($("goals").value)}\n\n## 4) Non-Goals\n${list($("nongoals").value)}\n\n## 5) MVP Scope\n${list($("scope").value)}\n\n## 6) User Stories\n- As a user, I want to ___ so that ___.\n- As an admin, I want to ___ so that ___.\n\n## 7) Acceptance Criteria\n- [ ] Core happy-path works end-to-end\n- [ ] Validation and error states are defined\n- [ ] Basic analytics events are tracked\n\n## 8) Success Metrics\n${list($("metrics").value)}\n\n## 9) Constraints / Risks\n${list($("risks").value)}\n\n## 10) Open Questions\n- TBD\n`}
+  function generate(){ $("out").textContent = md() }
+  function downloadMd(){
+    const blob = new Blob([md()], {type:'text/markdown'})
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(blob)
+    a.download=(($("name").value||'prd-template').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.md')
+    a.click(); URL.revokeObjectURL(a.href)
+  }
+  async function copyMd(){ await navigator.clipboard.writeText(md()); alert('Copied') }
+  generate()
 </script>
 </body>
 </html>
